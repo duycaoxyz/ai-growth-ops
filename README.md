@@ -1,22 +1,20 @@
 # AI Growth Ops
 
-Anonymised architecture and operational patterns for AI-driven revenue systems: Telegram MTProto room classification, DocSend/CRM joins, X browser-agent cohorts, Notion and AFFiNE agent synchronization, and autonomous CRM hygiene.
+Autonomous CRM hygiene, chat-room triage, deck-engagement joins, and cross-workspace agent synchronization patterns.
 
-## Why these patterns exist
+## Runnable Python Modules
 
-Most CRMs decay within weeks because founders and account leads live in Telegram, email, calls, and X rather than CRM forms. These patterns invert the workflow: read the live communication channels automatically, classify real conversation state, and push structured updates back into Notion, AFFiNE, or SQLite.
+- [`src/room_classifier.py`](src/room_classifier.py) — Commercial signal and stale-thread triage classifier (`investor` / `partner` / `community`, priority scoring, urgent keyword detection).
+- [`src/docsend_crm_joiner.py`](src/docsend_crm_joiner.py) — Concatenated deck-export parser (`HH:MM:SS` + visit count) and multi-source CRM engagement joiner.
+- [`tests/test_growth_ops.py`](tests/test_growth_ops.py) — Unit tests for parser, joiner, and classifier.
 
-## Modules
+```bash
+PYTHONPATH=src python3 -m unittest -v tests/test_growth_ops.py
+```
 
-| Guide | What it covers | Production scale |
-|---|---|---|
-| [Telegram MTProto Pipeline](docs/telegram-mtproto-pipeline.md) | Reading real chat history, classifying room state, joining against deck-view analytics | 173 investor rooms joined with 327 deck viewers; 2,536 partners tracked |
-| [X and Outbound Cohorts](docs/x-and-outbound-cohorts.md) | Browser-agent X cohorts, deck-engagement email nudges, warm referrer mapping | Daily 25-email batches; 41 mapped warm referrer threads |
-| [Notion and AFFiNE Agent Sync](docs/notion-and-affine-agent-sync.md) | Single-source-of-truth workspaces, 15-min read-only session maps, direct CRDT writes | 60+ concurrent initiatives synced across humans and agents |
-| [Autonomous CRM Hygiene](docs/autonomous-crm-hygiene.md) | Scheduled 6-hourly oneshot agents auditing stale deals and overdue follow-ups | Continuous automated triage with zero manual form entry |
+## Architecture Docs
 
-## Related repos
-
-- [sovereign-ai-stack](https://github.com/duycaoxyz/sovereign-ai-stack): Local GPU serving, Hermes + Telegram gateway, and remote MCP server.
-- [ai-deployment-playbook](https://github.com/duycaoxyz/ai-deployment-playbook): Hybrid RAG, multi-agent workflow, and QA standards.
-- [ai-video-pipeline](https://github.com/duycaoxyz/ai-video-pipeline): Local 4K launch film pipeline.
+- [Telegram MTProto Pipeline](docs/telegram-mtproto-pipeline.md)
+- [Autonomous CRM Hygiene](docs/autonomous-crm-hygiene.md)
+- [Notion & AFFiNE Agent Sync](docs/notion-and-affine-agent-sync.md)
+- [Outbound & Social Cohorts](docs/x-and-outbound-cohorts.md)
